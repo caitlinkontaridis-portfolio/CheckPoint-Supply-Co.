@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkpoint Supply Co. — Product</title>
+<link rel="icon" href="assets/img/character-black.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap">
+<style>
+body{margin:0;background:#fff}
+a{color:#0b0b0b;text-decoration:none}a:hover{color:#840016}
+.nav a{font:700 13px/1 'Archivo',sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.lb{font:700 12px/1 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase}
+td{padding:10px 0;border-bottom:1px solid #ddd;font:500 14px 'Archivo',sans-serif}
+</style>
+</head>
+<body>
+<div id="page"></div>
+<template id="page-template">
+<div style="font-family:'Archivo',sans-serif;color:#0b0b0b;background:#fff">
+<header style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding:20px 40px;border-bottom:2px solid #0b0b0b">
+<a href="index.html" aria-label="Home"><img src="assets/img/checkpoint-wordmark.png" alt="Checkpoint" style="height:30px;display:block"></a>
+<nav class="nav" style="display:flex;flex-wrap:wrap;gap:12px 28px"><a href="shop-all.html">Shop All</a><a href="designer.html">Designer</a><a href="vintage.html">Vintage</a><a href="2000s.html">2000s</a><a href="polo-ralph-lauren.html">Polo Ralph Lauren</a><a href="about.html">About</a></nav>
+<div class="nav" style="display:flex;gap:24px"><a href="search.html">Search</a><a href="bag.html">Bag ({{ count }})</a></div>
+</header>
+
+<div class="lb" style="padding:20px 40px;color:#555"><a href="shop-all.html" style="color:#555">Shop</a> / <a href="vintage.html" style="color:#555">[Category]</a> / <a href="#" style="color:#555">[Men]</a></div>
+
+<section style="display:flex;flex-wrap:wrap;gap:40px;padding:0 40px 80px">
+<div style="flex:1 1 560px;min-width:0;display:flex;gap:12px">
+<div style="display:flex;flex-direction:column;gap:12px;width:96px;flex-shrink:0">
+<div data-picture-slot style="width:96px;aspect-ratio:4 / 5;background:#f1f1f1;color:#6b6b6b;font:600 10px 'Archivo',sans-serif;display:flex;align-items:center;justify-content:center;outline:2px solid #0b0b0b">Front</div>
+<div data-picture-slot style="width:96px;aspect-ratio:4 / 5;background:#f1f1f1;color:#6b6b6b;font:600 10px 'Archivo',sans-serif;display:flex;align-items:center;justify-content:center">Back</div>
+<div data-picture-slot style="width:96px;aspect-ratio:4 / 5;background:#f1f1f1;color:#6b6b6b;font:600 10px 'Archivo',sans-serif;display:flex;align-items:center;justify-content:center">Tag</div>
+<div data-picture-slot style="width:96px;aspect-ratio:4 / 5;background:#f1f1f1;color:#6b6b6b;font:600 10px 'Archivo',sans-serif;display:flex;align-items:center;justify-content:center">Detail / flaws</div>
+</div>
+<div data-picture-slot="contain" style="flex:1;min-width:0;aspect-ratio:4 / 5;background:#f6f6f4;color:#6b6b6b;display:flex;align-items:center;justify-content:center;font:600 14px 'Archivo',sans-serif">Main photo (cutout, no background)</div>
+</div>
+
+<div style="flex:1 1 380px;min-width:0;max-width:520px">
+<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="lb" style="background:#3a4132;color:#efe9dc;padding:7px 10px">[Category]</span><span class="lb" style="border:1.5px solid #0b0b0b;padding:6px 10px">1 of 1</span></div>
+<h1 style="margin:18px 0 10px;font:800 40px/1.05 'Archivo',sans-serif;text-transform:uppercase;letter-spacing:-.01em">[Item name].</h1>
+<div style="font:700 24px 'Archivo',sans-serif">[$ Price]</div>
+
+<div style="margin-top:28px">
+<div class="lb" style="margin-bottom:10px">Tagged size</div>
+<div style="display:inline-block;border:2px solid #0b0b0b;padding:12px 20px;font:700 15px 'Archivo',sans-serif">[M]</div>
+<span style="margin-left:12px;font:500 14px 'Archivo',sans-serif;color:#555">Fits like [L]. See measurements.</span>
+</div>
+
+<button type="button" onClick="{{ add }}" style="margin-top:28px;width:100%;min-height:56px;background:{{ btnBg }};color:#fff;border:0;font:700 14px 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer">{{ btnLabel }}</button>
+<sc-if value="{{ added }}" hint-placeholder-val="{{ false }}"><a href="bag.html" style="display:block;margin-top:10px;border:2px solid #0b0b0b;text-align:center;padding:14px;font:700 13px 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase">View bag →</a></sc-if>
+<div style="margin-top:10px;font:500 13px 'Archivo',sans-serif;color:#555">Only one available. Ships in [X] business days.</div>
+
+<div style="margin-top:36px">
+<div class="lb" style="margin-bottom:10px">Condition</div>
+<div style="display:flex;gap:4px;align-items:center"><span style="width:28px;height:10px;background:#0b0b0b"></span><span style="width:28px;height:10px;background:#0b0b0b"></span><span style="width:28px;height:10px;background:#0b0b0b"></span><span style="width:28px;height:10px;background:#0b0b0b"></span><span style="width:28px;height:10px;background:#ddd"></span><span style="margin-left:10px;font:600 14px 'Archivo',sans-serif">[8/10] — [note any flaws]</span></div>
+</div>
+
+<div style="margin-top:32px">
+<div class="lb" style="margin-bottom:6px">Measurements (laid flat)</div>
+<table style="width:100%;border-collapse:collapse">
+<tr><td>Pit to pit</td><td style="text-align:right">[00] in</td></tr>
+<tr><td>Length</td><td style="text-align:right">[00] in</td></tr>
+<tr><td>Sleeve</td><td style="text-align:right">[00] in</td></tr>
+<tr><td>Waist / Inseam (bottoms)</td><td style="text-align:right">[00] / [00] in</td></tr>
+</table>
+</div>
+
+<div style="margin-top:32px">
+<div class="lb" style="margin-bottom:10px">Details</div>
+<p style="margin:0;font:400 15px/1.6 'Archivo',sans-serif">[Era, fabric, where it's from, what makes it special.]</p>
+</div>
+<div style="margin-top:28px;padding-top:18px;border-top:2px solid #0b0b0b;font:500 14px/1.6 'Archivo',sans-serif">All sales final unless noted. [Edit your shipping &amp; returns policy.]</div>
+</div>
+</section>
+</div>
+</template>
+<script src="assets/js/page.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { added: false }; }
+  renderVals() {
+    const a = this.state.added;
+    return {
+      add: () => this.setState({ added: !a }),
+      btnLabel: a ? 'Added to bag ✓' : 'Add to bag',
+      btnBg: a ? '#3a4132' : '#0b0b0b',
+      count: a ? 1 : 0,
+      added: a
+    };
+  }
+}
+</script>
+<script>mountPage(Component, {});</script>
+</body>
+</html>

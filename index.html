@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkpoint Supply Co. — Home</title>
+<link rel="icon" href="assets/img/character-black.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#fff}
+a{color:#0b0b0b;text-decoration:none}a:hover{color:#840016}
+.nav a{font:700 13px/1 'Archivo',sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.mq{display:flex;width:max-content;animation:mq 38s linear infinite}
+.mq span{padding:0 22px;white-space:nowrap}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){.mq{animation:none}}
+.cat{display:block}
+.cl{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;font:700 14px/1 'Archivo',sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.cl span{font-weight:500;color:#555}
+.h2{margin:0;font:700 14px/1 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.add{border:1.5px solid #0b0b0b;background:#fff;padding:10px 18px;font:700 12px 'Archivo',sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;min-height:44px}
+.more{font:700 13px/1 'Archivo',sans-serif;letter-spacing:.12em;text-transform:uppercase;border-bottom:2px solid currentColor;padding-bottom:4px}
+.hv{position:relative;display:block}.hv .alt{transition:opacity .2s}.hv:hover .alt{opacity:1!important}
+@media (prefers-reduced-motion: reduce){.hv .alt{transition:none}}
+</style>
+</head>
+<body>
+<div id="page"></div>
+<template id="page-template">
+<div style="font-family:'Archivo',sans-serif;color:#0b0b0b;background:#fff">
+
+<div style="background:#0b0b0b;color:#fff;overflow:hidden;padding:10px 0;font:600 12px/1.4 'Archivo',sans-serif;letter-spacing:.12em;text-transform:uppercase" aria-label="Announcements"><div class="mq"><span>New drop every [DAY]</span><span aria-hidden="true">✓</span><span>Free shipping over [$ AMOUNT]</span><span aria-hidden="true">✓</span><span>Every piece checked</span><span aria-hidden="true">✓</span><span>Designer</span><span aria-hidden="true">✓</span><span>Vintage</span><span aria-hidden="true">✓</span><span>2000s</span><span aria-hidden="true">✓</span><span>Polo Ralph Lauren</span><span aria-hidden="true">✓</span><span>New drop every [DAY]</span><span aria-hidden="true">✓</span><span>Free shipping over [$ AMOUNT]</span><span aria-hidden="true">✓</span><span>Every piece checked</span><span aria-hidden="true">✓</span><span>Designer</span><span aria-hidden="true">✓</span><span>Vintage</span><span aria-hidden="true">✓</span><span>2000s</span><span aria-hidden="true">✓</span><span>Polo Ralph Lauren</span><span aria-hidden="true">✓</span></div></div>
+
+<header style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding:20px 40px;border-bottom:2px solid #0b0b0b">
+<a href="index.html" aria-label="Checkpoint Supply Co. home"><img src="assets/img/checkpoint-wordmark.png" alt="Checkpoint" style="height:30px;display:block"></a>
+<nav class="nav" style="display:flex;flex-wrap:wrap;gap:12px 28px">
+<a href="shop-all.html">Shop All</a><a href="designer.html">Designer</a><a href="vintage.html">Vintage</a><a href="2000s.html">2000s</a><a href="polo-ralph-lauren.html">Polo Ralph Lauren</a><a href="about.html">About</a>
+</nav>
+<div class="nav" style="display:flex;gap:24px"><a href="search.html">Search</a><a href="#">Account</a><a href="bag.html">Bag (0)</a></div>
+</header>
+
+<section style="padding:32px 40px 56px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
+<a href="designer.html" class="cat"><div data-picture-slot style="width:100%;aspect-ratio:3 / 4;background:#f1f1f1;color:#6b6b6b;display:flex;align-items:center;justify-content:center;font:600 12px 'Archivo',sans-serif">Designer photo</div><div class="cl">Designer <span>[00]</span></div></a>
+<a href="vintage.html" class="cat"><div data-picture-slot style="width:100%;aspect-ratio:3 / 4;background:#f1f1f1;color:#6b6b6b;display:flex;align-items:center;justify-content:center;font:600 12px 'Archivo',sans-serif">Vintage photo</div><div class="cl">Vintage <span>[00]</span></div></a>
+<a href="2000s.html" class="cat"><div data-picture-slot style="width:100%;aspect-ratio:3 / 4;background:#f1f1f1;color:#6b6b6b;display:flex;align-items:center;justify-content:center;font:600 12px 'Archivo',sans-serif">2000s photo</div><div class="cl">2000s <span>[00]</span></div></a>
+<a href="polo-ralph-lauren.html" class="cat"><div data-picture-slot style="width:100%;aspect-ratio:3 / 4;background:#f1f1f1;color:#6b6b6b;display:flex;align-items:center;justify-content:center;font:600 12px 'Archivo',sans-serif">Polo photo</div><div class="cl">Polo Ralph Lauren <span>[00]</span></div></a>
+<a href="shop-all.html" class="cat"><div style="width:100%;aspect-ratio:3 / 4;background:#0b0b0b;display:flex;align-items:center;justify-content:center"><img src="assets/img/checkpoint-wordmark.png" alt="" aria-hidden="true" style="width:70%;filter:invert(1)"></div><div class="cl">Shop All <span>[00]</span></div></a>
+</div>
+</section>
+
+<section style="padding:0 40px 72px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid #0b0b0b;padding-top:18px;margin-bottom:24px">
+<h2 class="h2">Staff picks</h2>
+<a href="shop-all.html" class="more">View all</a>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px 20px">
+<div><a href="product.html" style="display:block"><div class="hv"><div data-picture-slot="contain" style="width:100%;aspect-ratio:4 / 5;background:#f6f6f4;color:#6b6b6b;display:flex;align-items:center;justify-content:center;font:600 13px 'Archivo',sans-serif">Cutout photo</div><div data-picture-slot="contain" class="alt" style="position:absolute;inset:0;background:#f6f6f4;color:#5f5f5f;display:flex;align-items:center;justify-content:center;font:600 12px 'Archivo',sans-serif;opacity:{{ altOp }}">2nd photo (shows on hover)</div></div><div style="margin-top:12px;font:700 14px/1.3 'Archivo',sans-serif;text-transform:uppercase">[Item name].</div></a><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span style="font:500 14px 'Archivo',sans-serif">[$ Price]</span><button type="button" class="add">Add</button></div></div>
+<div><a href="product.html" style="display:block"><div class="hv"><div data-picture-slot="contain" style="width:100%;aspect-ratio:4 / 5;background:#f6f6f4;color:#6b6b6b;display:flex;align-items:center;justify-content:center;font:600 13px 'Archivo',sans-serif">Cutout photo</div><div data-picture-slot="contain" class="alt" style="position:absolute;inset:0;background:#f6f6f4;color:#5f5f5f;display:flex;align-items:center;justify-content:center;font:600 12px 'Archivo',sans-serif;opacity:{{ altOp }}">2nd photo (shows on hover)</div></div><div style="margin-top:12px;font:700 14px/1.3 'Archivo',sans-serif;text-transform:uppercase">[Item name].</div></a><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span style="font:500 14px 'Archivo',sans-serif">[$ Price]</span><button type="button" class="add">Add</button></div></div>
+<div><a href="product.html" style="display:block"><div class="hv"><div data-picture-slot="contain" style="width:100%;aspect-ratio:4 / 5;background:#f6f6f4;color:#6b6b6b;display:flex;align-items:center;justify-content:center;font:600 13px 'Archivo',sans-serif">Cutout photo</div><div data-picture-slot="contain" class="alt" style="position:absolute;inset:0;background:#f6f6f4;color:#5f5f5f;display:flex;align-items:center;justify-content:center;font:600 12px 'Archivo',sans-serif;opacity:{{ altOp }}">2nd photo (shows on hover)</div></div><div style="margin-top:12px;font:700 14px/1.3 'Archivo',sans-serif;text-transform:uppercase">[Item name].</div></a><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span style="font:500 14px 'Archivo',sans-serif">[$ Price]</span><button type="button" class="add">Add</button></div></div>
+<div><a href="product.html" style="display:block"><div class="hv"><div data-picture-slot="contain" style="width:100%;aspect-ratio:4 / 5;background:#f6f6f4;color:#6b6b6b;display:flex;align-items:center;justify-content:center;font:600 13px 'Archivo',sans-serif">Cutout photo</div><div data-picture-slot="contain" class="alt" style="position:absolute;inset:0;background:#f6f6f4;color:#5f5f5f;display:flex;align-items:center;justify-content:center;font:600 12px 'Archivo',sans-serif;opacity:{{ altOp }}">2nd photo (shows on hover)</div></div><div style="margin-top:12px;font:700 14px/1.3 'Archivo',sans-serif;text-transform:uppercase">[Item name].</div></a><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span style="font:500 14px 'Archivo',sans-serif">[$ Price]</span><button type="button" class="add">Add</button></div></div>
+</div>
+</section>
+
+<section style="padding:0 40px 72px;display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:20px">
+<a href="about.html" style="position:relative;display:block;aspect-ratio:4 / 3;background:#e9e7e1;overflow:hidden">
+<div data-picture-slot style="position:absolute;inset:0;background:#e9e7e1;color:#6b6b6b;display:flex;align-items:center;justify-content:center;font:600 13px 'Archivo',sans-serif">Shop / team photo</div>
+<div style="position:absolute;left:24px;bottom:24px;background:#fff;padding:18px 22px"><div class="h2">Our story</div><div class="more" style="display:inline-block;margin-top:12px;font-size:12px">Click here</div></div>
+</a>
+<a href="shop-all.html" style="position:relative;display:block;aspect-ratio:4 / 3;background:#e9e7e1;overflow:hidden">
+<div data-picture-slot style="position:absolute;inset:0;background:#e9e7e1;color:#6b6b6b;display:flex;align-items:center;justify-content:center;font:600 13px 'Archivo',sans-serif">Newest drop photo</div>
+<div style="position:absolute;left:24px;bottom:24px;background:#fff;padding:18px 22px"><div class="h2">Drop [No.] — [Date]</div><div class="more" style="display:inline-block;margin-top:12px;font-size:12px">Click here</div></div>
+</a>
+</section>
+
+<section style="padding:24px 40px 72px;text-align:center">
+<img src="assets/img/characters-duo.png" alt="Two Checkpoint check-face characters carrying checkered flags" style="width:320px;max-width:100%;display:block;margin:0 auto">
+<div style="margin-top:18px;font:800 22px/1 'Archivo',sans-serif;letter-spacing:.18em;text-transform:uppercase">Every piece checked.</div>
+</section>
+
+<footer style="border-top:2px solid #0b0b0b;padding:24px 40px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;font:500 13px 'Archivo',sans-serif">
+<span>© 2026 Checkpoint Supply Co. · Instagram @[handle]</span>
+<span style="display:flex;flex-wrap:wrap;gap:20px"><a href="#">Shipping &amp; returns</a><a href="#">Privacy policy</a><a href="#">Terms</a><a href="#">Contact</a></span>
+</footer>
+</div>
+</template>
+<script src="assets/js/page.js"></script>
+<script>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      altOp: this.props.showSecond ? 1 : 0,
+    };
+  }
+}
+</script>
+<script>mountPage(Component, {"showSecond": false});</script>
+</body>
+</html>

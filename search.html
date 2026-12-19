@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkpoint Supply Co. — Search</title>
+<link rel="icon" href="assets/img/character-black.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#fff}
+a{color:#0b0b0b;text-decoration:none}a:hover{color:#840016}
+.nav a{font:700 13px/1 'Archivo',sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.chip{border:2px solid #0b0b0b;padding:10px 16px;font:700 12px/1 'Archivo',sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;min-height:44px}
+input:focus{outline:3px solid #840016;outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="page"></div>
+<template id="page-template">
+<div style="font-family:'Archivo',sans-serif;color:#0b0b0b;background:#fff">
+<header style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding:20px 40px;border-bottom:2px solid #0b0b0b">
+<a href="index.html" aria-label="Home"><img src="assets/img/checkpoint-wordmark.png" alt="Checkpoint" style="height:30px;display:block"></a>
+<nav class="nav" style="display:flex;flex-wrap:wrap;gap:12px 28px"><a href="shop-all.html">Shop All</a><a href="designer.html">Designer</a><a href="vintage.html">Vintage</a><a href="2000s.html">2000s</a><a href="polo-ralph-lauren.html">Polo Ralph Lauren</a><a href="about.html">About</a></nav>
+<div class="nav" style="display:flex;gap:24px"><a href="search.html" style="color:#840016">Search</a><a href="bag.html">Bag (0)</a></div>
+</header>
+
+<section style="padding:56px 40px 32px;border-bottom:2px solid #0b0b0b">
+<label for="q" style="display:block;font:700 12px/1 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px">Search the shop</label>
+<div style="display:flex;align-items:center;gap:16px;border-bottom:3px solid #0b0b0b;padding-bottom:10px">
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0b0b0b" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 21 21"></path></svg>
+<input id="q" type="search" value="{{ query }}" onInput="{{ onType }}" placeholder="Brand, item or era — e.g. track jacket" style="flex:1;min-width:0;border:0;font:800 44px/1.1 'Archivo',sans-serif;text-transform:uppercase;letter-spacing:-.01em;background:none;color:#0b0b0b;padding:4px 0">
+<sc-if value="{{ hasQuery }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ clear }}" style="border:0;background:none;font:700 12px 'Archivo',sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;min-height:44px">Clear</button></sc-if>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:22px" aria-label="Popular searches">
+<sc-for list="{{ chips }}" as="c" hint-placeholder-count="6">
+<button type="button" class="chip" onClick="{{ c.pick }}" style="background:{{ c.bg }};color:{{ c.fg }}">{{ c.label }}</button>
+</sc-for>
+</div>
+</section>
+
+<main style="padding:32px 40px 80px">
+<div style="font:700 13px/1 'Archivo',sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:24px">{{ countLabel }}</div>
+<sc-if value="{{ hasResults }}" hint-placeholder-val="{{ true }}">
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:28px 20px">
+<sc-for list="{{ results }}" as="r" hint-placeholder-count="8">
+<a href="product.html" style="display:block">
+<div style="width:100%;aspect-ratio:4 / 5;background:#f6f6f4;color:#6b6b6b;display:flex;align-items:center;justify-content:center;font:600 12px 'Archivo',sans-serif">Product photo</div>
+<div style="margin-top:10px;font:700 11px 'Archivo',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#840016">{{ r.cat }} · {{ r.gender }}</div>
+<div style="margin-top:4px;font:700 14px/1.3 'Archivo',sans-serif;text-transform:uppercase">{{ r.name }}</div>
+<div style="margin-top:4px;font:500 14px 'Archivo',sans-serif">[$ Price] · Size [{{ r.size }}]</div>
+</a>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
+<div style="border:2px solid #0b0b0b;padding:48px;text-align:center">
+<div style="font:800 28px 'Archivo',sans-serif;text-transform:uppercase">Nothing checked in yet</div>
+<p style="font:400 16px/1.5 'Archivo',sans-serif;margin:10px 0 22px">Try another word, or browse everything.</p>
+<a href="shop-all.html" style="display:inline-block;background:#0b0b0b;color:#fff;padding:16px 28px;font:700 13px/1 'Archivo',sans-serif;letter-spacing:.12em;text-transform:uppercase">Shop all</a>
+</div>
+</sc-if>
+</main>
+
+<footer style="background:#0b0b0b;color:#bdbdbd;padding:32px 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font:500 13px 'Archivo',sans-serif">
+<img src="assets/img/checkpoint-wordmark.png" alt="Checkpoint" style="height:26px;filter:invert(1)"><span>© 2026 Checkpoint Supply Co.</span>
+</footer>
+</div>
+</template>
+<script src="assets/js/page.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { query: '' }; }
+  renderVals() {
+    const items = [
+      { name: '[Item name]', cat: 'Designer', gender: 'Men', size: 'M', words: 'designer runway archive jacket' },
+      { name: '[Item name]', cat: 'Designer', gender: 'Women', size: 'S', words: 'designer runway archive bag' },
+      { name: '[Item name]', cat: 'Vintage', gender: 'Men', size: 'L', words: 'vintage field jacket military workwear' },
+      { name: '[Item name]', cat: 'Vintage', gender: 'Women', size: '28', words: 'vintage denim jeans' },
+      { name: '[Item name]', cat: '2000s', gender: 'Men', size: 'XL', words: '2000s y2k track jacket' },
+      { name: '[Item name]', cat: '2000s', gender: 'Women', size: 'M', words: '2000s y2k graphic tee hoodie' },
+      { name: '[Item name]', cat: 'Polo Ralph Lauren', gender: 'Men', size: 'L', words: 'polo ralph lauren rugby knit sport' },
+      { name: '[Item name]', cat: 'Polo Ralph Lauren', gender: 'Women', size: 'S', words: 'polo ralph lauren oxford sweater' }
+    ];
+    const q = (this.state.query || '').trim().toLowerCase();
+    const results = q ? items.filter((it) => (it.words + ' ' + it.cat + ' ' + it.gender).toLowerCase().includes(q)) : items;
+    const chipNames = ['Designer', 'Vintage', '2000s', 'Polo Ralph Lauren', 'Men', 'Women', 'Track jacket', 'Denim'];
+    const chips = chipNames.map((label) => {
+      const on = q === label.toLowerCase();
+      return { label, bg: on ? '#0b0b0b' : '#fff', fg: on ? '#fff' : '#0b0b0b', pick: () => this.setState({ query: on ? '' : label }) };
+    });
+    return {
+      query: this.state.query,
+      onType: (e) => this.setState({ query: e.target.value }),
+      clear: () => this.setState({ query: '' }),
+      hasQuery: q.length > 0,
+      chips,
+      results,
+      hasResults: results.length > 0,
+      noResults: results.length === 0,
+      countLabel: q ? results.length + ' results for “' + this.state.query + '”' : 'Just checked in'
+    };
+  }
+}
+</script>
+<script>mountPage(Component, {});</script>
+</body>
+</html>

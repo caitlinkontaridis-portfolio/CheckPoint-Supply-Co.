@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkpoint Supply Co. — Bag</title>
+<link rel="icon" href="assets/img/character-black.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#fff}
+a{color:#0b0b0b;text-decoration:none}a:hover{color:#840016}
+.nav a{font:700 13px/1 'Archivo',sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.lb{font:700 12px/1 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.rm{border:0;background:none;padding:0;font:700 12px 'Archivo',sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:underline;cursor:pointer;min-height:44px;color:#0b0b0b}
+.row{display:flex;justify-content:space-between;font:500 15px 'Archivo',sans-serif;padding:12px 0;border-bottom:1px solid #ddd}
+</style>
+</head>
+<body>
+<div id="page"></div>
+<template id="page-template">
+<div style="font-family:'Archivo',sans-serif;color:#0b0b0b;background:#fff">
+<header style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding:20px 40px;border-bottom:2px solid #0b0b0b">
+<a href="index.html" aria-label="Home"><img src="assets/img/checkpoint-wordmark.png" alt="Checkpoint" style="height:30px;display:block"></a>
+<nav class="nav" style="display:flex;flex-wrap:wrap;gap:12px 28px"><a href="shop-all.html">Shop All</a><a href="designer.html">Designer</a><a href="vintage.html">Vintage</a><a href="2000s.html">2000s</a><a href="polo-ralph-lauren.html">Polo Ralph Lauren</a><a href="about.html">About</a></nav>
+<div class="nav" style="display:flex;gap:24px"><a href="search.html">Search</a><a href="bag.html" style="color:#840016">Bag ({{ count }})</a></div>
+</header>
+
+<section style="padding:48px 40px 24px;border-bottom:2px solid #0b0b0b;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px">
+<h1 style="margin:0;font:800 72px/0.95 'Archivo',sans-serif;text-transform:uppercase;letter-spacing:-.02em">Your bag</h1>
+<a href="shop-all.html" class="lb" style="border-bottom:2px solid #0b0b0b;padding-bottom:4px">Keep shopping</a>
+</section>
+
+<sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
+<div style="padding:80px 40px;text-align:center">
+<img src="assets/img/character-black.png" alt="" aria-hidden="true" style="width:180px;display:block;margin:0 auto 24px">
+<div style="font:800 32px 'Archivo',sans-serif;text-transform:uppercase">Your bag is empty</div>
+<p style="font:400 16px/1.5 'Archivo',sans-serif;margin:10px 0 24px">Everything here is one of one — grab it before someone else does.</p>
+<a href="shop-all.html" style="display:inline-block;background:#0b0b0b;color:#fff;padding:16px 28px;font:700 13px/1 'Archivo',sans-serif;letter-spacing:.12em;text-transform:uppercase">Shop all</a>
+<div><button type="button" class="rm" onClick="{{ reset }}" style="margin-top:16px;color:#6b6b6b">Reset demo bag</button></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ notEmpty }}" hint-placeholder-val="{{ true }}">
+<section style="display:flex;flex-wrap:wrap;gap:48px;padding:32px 40px 80px">
+<div style="flex:999 1 560px;min-width:0">
+<sc-if value="{{ showA }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;gap:24px;padding:24px 0;border-bottom:2px solid #0b0b0b">
+<div data-picture-slot="contain" style="width:150px;aspect-ratio:4 / 5;flex-shrink:0;background:#f6f6f4;color:#6b6b6b;display:flex;align-items:center;justify-content:center;font:600 11px 'Archivo',sans-serif">Cutout photo</div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px">
+<span class="lb" style="color:#840016">[Category] · [Men]</span>
+<a href="product.html" style="font:800 22px/1.15 'Archivo',sans-serif;text-transform:uppercase">[Item name].</a>
+<span style="font:500 14px 'Archivo',sans-serif;color:#444">Size [M] · 1 of 1</span>
+<button type="button" class="rm" onClick="{{ removeA }}" style="align-self:flex-start">Remove</button>
+</div>
+<div style="font:700 18px 'Archivo',sans-serif">[$ Price]</div>
+</div>
+</sc-if>
+<sc-if value="{{ showB }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;gap:24px;padding:24px 0;border-bottom:2px solid #0b0b0b">
+<div data-picture-slot="contain" style="width:150px;aspect-ratio:4 / 5;flex-shrink:0;background:#f6f6f4;color:#6b6b6b;display:flex;align-items:center;justify-content:center;font:600 11px 'Archivo',sans-serif">Cutout photo</div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px">
+<span class="lb" style="color:#840016">[Category] · [Women]</span>
+<a href="product.html" style="font:800 22px/1.15 'Archivo',sans-serif;text-transform:uppercase">[Item name].</a>
+<span style="font:500 14px 'Archivo',sans-serif;color:#444">Size [S] · 1 of 1</span>
+<button type="button" class="rm" onClick="{{ removeB }}" style="align-self:flex-start">Remove</button>
+</div>
+<div style="font:700 18px 'Archivo',sans-serif">[$ Price]</div>
+</div>
+</sc-if>
+<p style="font:400 14px/1.6 'Archivo',sans-serif;color:#444;margin:20px 0 0">Items in your bag aren't held — every piece is one of one.</p>
+</div>
+
+<aside style="flex:1 1 320px;min-width:0;max-width:440px;border:2px solid #0b0b0b;padding:28px;align-self:flex-start;box-sizing:border-box">
+<div class="lb" style="margin-bottom:10px">Order summary</div>
+<div class="row"><span>Subtotal ({{ count }} items)</span><span>[$ Subtotal]</span></div>
+<div class="row"><span>Shipping</span><span>Calculated at checkout</span></div>
+<div class="row" style="font-weight:800;font-size:18px;border-bottom:0"><span>Total</span><span>[$ Total]</span></div>
+<a href="#" style="display:block;margin-top:18px;background:#0b0b0b;color:#fff;text-align:center;padding:18px;font:700 14px/1 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase">Checkout</a>
+<div style="margin-top:14px;font:500 13px/1.5 'Archivo',sans-serif;color:#444">Free shipping over [$ AMOUNT]. [Returns policy line.]</div>
+</aside>
+</section>
+</sc-if>
+
+<footer style="background:#0b0b0b;color:#bdbdbd;padding:32px 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font:500 13px 'Archivo',sans-serif">
+<img src="assets/img/checkpoint-wordmark.png" alt="Checkpoint" style="height:26px;filter:invert(1)"><span>© 2026 Checkpoint Supply Co.</span>
+</footer>
+</div>
+</template>
+<script src="assets/js/page.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { a: true, b: true }; }
+  renderVals() {
+    const { a, b } = this.state;
+    const count = (a ? 1 : 0) + (b ? 1 : 0);
+    return {
+      showA: a, showB: b, count,
+      empty: count === 0, notEmpty: count > 0,
+      removeA: () => this.setState({ a: false }),
+      removeB: () => this.setState({ b: false }),
+      reset: () => this.setState({ a: true, b: true })
+    };
+  }
+}
+</script>
+<script>mountPage(Component, {});</script>
+</body>
+</html>

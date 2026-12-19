@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkpoint Supply Co. — Designer</title>
+<link rel="icon" href="assets/img/character-black.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&amp;family=Instrument+Serif&amp;display=swap">
+<style>
+body{margin:0;background:#fff}
+a{color:#0b0b0b;text-decoration:none}a:hover{color:#840016}
+.nav a{font:700 13px/1 'Archivo',sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.br{display:flex;align-items:baseline;gap:10px;font:400 44px/1.15 'Instrument Serif',serif}
+.br sup{font:500 13px 'Archivo',sans-serif;color:#555}
+.lab{font:500 11px/1.4 'Archivo',sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.tb{background:none;border:0;padding:8px 0;font:500 13px/1 'Archivo',sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;min-height:44px}
+.hv{position:relative;display:block}.hv .alt{transition:opacity .2s}.hv:hover .alt{opacity:1!important}
+@media (prefers-reduced-motion: reduce){.hv .alt{transition:none}}
+</style>
+</head>
+<body>
+<div id="page"></div>
+<template id="page-template">
+<div style="font-family:'Archivo',sans-serif;color:#0b0b0b;background:#fff">
+<header style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding:20px 40px;border-bottom:1px solid #0b0b0b">
+<a href="index.html" aria-label="Home"><img src="assets/img/checkpoint-wordmark.png" alt="Checkpoint" style="height:30px;display:block"></a>
+<nav class="nav" style="display:flex;flex-wrap:wrap;gap:12px 28px"><a href="shop-all.html">Shop All</a><a href="designer.html" style="color:#840016">Designer</a><a href="vintage.html">Vintage</a><a href="2000s.html">2000s</a><a href="polo-ralph-lauren.html">Polo Ralph Lauren</a><a href="about.html">About</a></nav>
+<div class="nav" style="display:flex;gap:24px"><a href="search.html">Search</a><a href="bag.html">Bag (0)</a></div>
+</header>
+
+<section style="display:flex;flex-wrap:wrap;gap:40px;padding:40px 40px 56px;border-bottom:1px solid #0b0b0b">
+<div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:32px">
+<div>
+<div class="lab" style="color:#555">001 — Collection</div>
+<h1 style="margin:16px 0 0;font:400 120px/0.9 'Instrument Serif',serif;letter-spacing:-.02em">Designer</h1>
+<p style="margin:20px 0 0;font:400 16px/1.6 'Archivo',sans-serif;max-width:420px;color:#333">Archive and runway pieces, checked for authenticity. [ADD A LINE ABOUT HOW YOU VERIFY.]</p>
+</div>
+<div style="display:flex;gap:28px;border-top:1px solid #0b0b0b;padding-top:8px">
+<button type="button" class="tb" onClick="{{ setAll }}" style="color:{{ allC }};text-decoration:{{ allU }}">View all</button>
+<button type="button" class="tb" onClick="{{ setMen }}" style="color:{{ menC }};text-decoration:{{ menU }}">Men</button>
+<button type="button" class="tb" onClick="{{ setWomen }}" style="color:{{ womenC }};text-decoration:{{ womenU }}">Women</button>
+</div>
+</div>
+<div style="flex:1 1 420px;min-width:0">
+<div class="lab" style="color:#555;margin-bottom:12px">Designers in stock</div>
+<a href="#" class="br">[Designer brand]<sup>[12]</sup></a>
+<a href="#" class="br">[Designer brand]<sup>[08]</sup></a>
+<a href="#" class="br">[Designer brand]<sup>[06]</sup></a>
+<a href="#" class="br">[Designer brand]<sup>[05]</sup></a>
+<a href="#" class="br">[Designer brand]<sup>[03]</sup></a>
+<a href="#" class="br" style="color:#555">All designers →</a>
+</div>
+</section>
+
+<main style="padding:40px 40px 80px">
+<sc-if value="{{ showMen }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #0b0b0b;padding-bottom:10px;margin-bottom:24px"><h2 style="margin:0;font:400 40px/1 'Instrument Serif',serif">Men</h2><span class="lab">[Count] items</span></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px 20px;margin-bottom:64px">
+<a href="product.html"><div class="hv"><div data-picture-slot="contain" style="width:100%;aspect-ratio:3 / 4;background:#f4f4f4;color:#666;display:flex;align-items:center;justify-content:center;font:500 12px 'Archivo',sans-serif">Cutout photo</div><div data-picture-slot="contain" class="alt" style="position:absolute;inset:0;background:#f4f4f4;color:#5f5f5f;display:flex;align-items:center;justify-content:center;font:600 12px 'Archivo',sans-serif;opacity:{{ altOp }}">2nd photo (shows on hover)</div></div><div class="lab" style="margin-top:12px;font-weight:700">[Designer]</div><div class="lab" style="color:#444">[Item name]</div><div class="lab" style="margin-top:4px">[$ Price]</div></a>
+<a href="product.html"><div class="hv"><div data-picture-slot="contain" style="width:100%;aspect-ratio:3 / 4;background:#f4f4f4;color:#666;display:flex;align-items:center;justify-content:center;font:500 12px 'Archivo',sans-serif">Cutout photo</div><div data-picture-slot="contain" class="alt" style="position:absolute;inset:0;background:#f4f4f4;color:#5f5f5f;display:flex;align-items:center;justify-content:center;font:600 12px 'Archivo',sans-serif;opacity:{{ altOp }}">2nd photo (shows on hover)</div></div><div class="lab" style="margin-top:12px;font-weight:700">[Designer]</div><div class="lab" style="color:#444">[Item name]</div><div class="lab" style="margin-top:4px">[$ Price]</div></a>
+<a href="product.html"><div class="hv"><div data-picture-slot="contain" style="width:100%;aspect-ratio:3 / 4;background:#f4f4f4;color:#666;display:flex;align-items:center;justify-content:center;font:500 12px 'Archivo',sans-serif">Cutout photo</div><div data-picture-slot="contain" class="alt" style="position:absolute;inset:0;background:#f4f4f4;color:#5f5f5f;display:flex;align-items:center;justify-content:center;font:600 12px 'Archivo',sans-serif;opacity:{{ altOp }}">2nd photo (shows on hover)</div></div><div class="lab" style="margin-top:12px;font-weight:700">[Designer]</div><div class="lab" style="color:#444">[Item name]</div><div class="lab" style="margin-top:4px">[$ Price]</div></a>
+<a href="product.html"><div class="hv"><div data-picture-slot="contain" style="width:100%;aspect-ratio:3 / 4;background:#f4f4f4;color:#666;display:flex;align-items:center;justify-content:center;font:500 12px 'Archivo',sans-serif">Cutout photo</div><div data-picture-slot="contain" class="alt" style="position:absolute;inset:0;background:#f4f4f4;color:#5f5f5f;display:flex;align-items:center;justify-content:center;font:600 12px 'Archivo',sans-serif;opacity:{{ altOp }}">2nd photo (shows on hover)</div></div><div class="lab" style="margin-top:12px;font-weight:700">[Designer]</div><div class="lab" style="color:#444">[Item name]</div><div class="lab" style="margin-top:4px">[$ Price]</div></a>
+</div>
+</sc-if>
+<sc-if value="{{ showWomen }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #0b0b0b;padding-bottom:10px;margin-bottom:24px"><h2 style="margin:0;font:400 40px/1 'Instrument Serif',serif">Women</h2><span class="lab">[Count] items</span></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px 20px">
+<a href="product.html"><div class="hv"><div data-picture-slot="contain" style="width:100%;aspect-ratio:3 / 4;background:#f4f4f4;color:#666;display:flex;align-items:center;justify-content:center;font:500 12px 'Archivo',sans-serif">Cutout photo</div><div data-picture-slot="contain" class="alt" style="position:absolute;inset:0;background:#f4f4f4;color:#5f5f5f;display:flex;align-items:center;justify-content:center;font:600 12px 'Archivo',sans-serif;opacity:{{ altOp }}">2nd photo (shows on hover)</div></div><div class="lab" style="margin-top:12px;font-weight:700">[Designer]</div><div class="lab" style="color:#444">[Item name]</div><div class="lab" style="margin-top:4px">[$ Price]</div></a>
+<a href="product.html"><div class="hv"><div data-picture-slot="contain" style="width:100%;aspect-ratio:3 / 4;background:#f4f4f4;color:#666;display:flex;align-items:center;justify-content:center;font:500 12px 'Archivo',sans-serif">Cutout photo</div><div data-picture-slot="contain" class="alt" style="position:absolute;inset:0;background:#f4f4f4;color:#5f5f5f;display:flex;align-items:center;justify-content:center;font:600 12px 'Archivo',sans-serif;opacity:{{ altOp }}">2nd photo (shows on hover)</div></div><div class="lab" style="margin-top:12px;font-weight:700">[Designer]</div><div class="lab" style="color:#444">[Item name]</div><div class="lab" style="margin-top:4px">[$ Price]</div></a>
+<a href="product.html"><div class="hv"><div data-picture-slot="contain" style="width:100%;aspect-ratio:3 / 4;background:#f4f4f4;color:#666;display:flex;align-items:center;justify-content:center;font:500 12px 'Archivo',sans-serif">Cutout photo</div><div data-picture-slot="contain" class="alt" style="position:absolute;inset:0;background:#f4f4f4;color:#5f5f5f;display:flex;align-items:center;justify-content:center;font:600 12px 'Archivo',sans-serif;opacity:{{ altOp }}">2nd photo (shows on hover)</div></div><div class="lab" style="margin-top:12px;font-weight:700">[Designer]</div><div class="lab" style="color:#444">[Item name]</div><div class="lab" style="margin-top:4px">[$ Price]</div></a>
+<a href="product.html"><div class="hv"><div data-picture-slot="contain" style="width:100%;aspect-ratio:3 / 4;background:#f4f4f4;color:#666;display:flex;align-items:center;justify-content:center;font:500 12px 'Archivo',sans-serif">Cutout photo</div><div data-picture-slot="contain" class="alt" style="position:absolute;inset:0;background:#f4f4f4;color:#5f5f5f;display:flex;align-items:center;justify-content:center;font:600 12px 'Archivo',sans-serif;opacity:{{ altOp }}">2nd photo (shows on hover)</div></div><div class="lab" style="margin-top:12px;font-weight:700">[Designer]</div><div class="lab" style="color:#444">[Item name]</div><div class="lab" style="margin-top:4px">[$ Price]</div></a>
+</div>
+</sc-if>
+</main>
+
+<footer style="border-top:1px solid #0b0b0b;padding:28px 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px" class="lab">
+<span>© 2026 Checkpoint Supply Co.</span><span>Every designer piece authenticated before listing</span>
+</footer>
+</div>
+</template>
+<script src="assets/js/page.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { tab: 'all' }; }
+  renderVals() {
+    const t = this.state.tab;
+    const c = (k) => (t === k ? '#0b0b0b' : '#6b6b6b');
+    const u = (k) => (t === k ? 'underline' : 'none');
+    return {
+      altOp: this.props.showSecond ? 1 : 0,
+      setAll: () => this.setState({ tab: 'all' }),
+      setMen: () => this.setState({ tab: 'men' }),
+      setWomen: () => this.setState({ tab: 'women' }),
+      showMen: t !== 'women', showWomen: t !== 'men',
+      allC: c('all'), menC: c('men'), womenC: c('women'),
+      allU: u('all'), menU: u('men'), womenU: u('women')
+    };
+  }
+}
+</script>
+<script>mountPage(Component, {"showSecond": false});</script>
+</body>
+</html>
